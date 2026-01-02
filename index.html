@@ -1,0 +1,760 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalbimden Özür Dileklerimle</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial Rounded MT Bold', 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #000000 0%, #1a0033 50%, #330033 100%);
+            color: #fff;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        /* KOCAMAN ÇİÇEK ANİMASYONU */
+        #flower-field {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .big-flower {
+            position: absolute;
+            font-size: 120px;
+            animation: superBloom 2s ease-out forwards, gentleFloat 8s ease-in-out infinite 2s;
+            opacity: 0;
+            filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.5));
+            z-index: 2;
+        }
+
+            .big-flower:nth-child(1) {
+                animation-delay: 0s, 2s;
+                color: #ff6b8b;
+                top: 20%;
+                left: 15%;
+            }
+
+            .big-flower:nth-child(2) {
+                animation-delay: 0.3s, 2.3s;
+                color: #6ac5fe;
+                top: 15%;
+                right: 20%;
+            }
+
+            .big-flower:nth-child(3) {
+                animation-delay: 0.6s, 2.6s;
+                color: #ff8e53;
+                bottom: 25%;
+                left: 20%;
+            }
+
+            .big-flower:nth-child(4) {
+                animation-delay: 0.9s, 2.9s;
+                color: #9d4edd;
+                bottom: 20%;
+                right: 15%;
+            }
+
+            .big-flower:nth-child(5) {
+                animation-delay: 1.2s, 3.2s;
+                color: #ffd166;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                font-size: 150px;
+            }
+
+        @keyframes superBloom {
+            0% {
+                transform: scale(0) rotate(-180deg);
+                opacity: 0;
+                filter: blur(20px);
+            }
+
+            70% {
+                transform: scale(1.3) rotate(10deg);
+                opacity: 0.9;
+                filter: blur(0);
+            }
+
+            100% {
+                transform: scale(1) rotate(0deg);
+                opacity: 1;
+                filter: blur(0) drop-shadow(0 0 30px currentColor);
+            }
+        }
+
+        @keyframes gentleFloat {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-30px) rotate(5deg);
+            }
+        }
+
+        /* ANA İÇERİK */
+        #main-content {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            animation: fadeInContent 1s forwards 2.5s;
+        }
+
+        @keyframes fadeInContent {
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* BAŞLIK */
+        .main-title {
+            font-size: 4.5rem;
+            background: linear-gradient(45deg, #ff6b8b, #ffd166, #6ac5fe, #9d4edd);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            background-size: 300% 300%;
+            animation: gradientFlow 3s ease infinite;
+            margin-bottom: 30px;
+            text-align: center;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        @keyframes gradientFlow {
+            0%, 100% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        /* BUTON */
+        .start-button {
+            background: linear-gradient(45deg, #ff6b8b, #ff8e53);
+            color: white;
+            border: none;
+            padding: 20px 50px;
+            font-size: 1.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            box-shadow: 0 10px 30px rgba(255, 107, 139, 0.4);
+            animation: pulse 2s infinite;
+            z-index: 20;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        .start-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 40px rgba(255, 107, 139, 0.6);
+        }
+
+        /* FOTOĞRAF GÖSTERİCİ - ORTADA TEK TEK */
+        .photo-slideshow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 30;
+        }
+
+        .photo-container {
+            position: relative;
+            width: 80%;
+            max-width: 600px;
+            height: 70vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .photo-slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 0 60px rgba(255, 107, 139, 0.5);
+            opacity: 0;
+            transform: scale(0.8) translateY(50px);
+            transition: all 1s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+        }
+
+            .photo-slide.active {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+                z-index: 2;
+            }
+
+            .photo-slide.previous {
+                opacity: 0.3;
+                transform: scale(0.9) translateY(-20px);
+                z-index: 1;
+            }
+
+            .photo-slide.next {
+                opacity: 0.3;
+                transform: scale(0.9) translateY(20px);
+                z-index: 1;
+            }
+
+        .photo-image {
+            width: 100%;
+            height: 85%;
+            object-fit: cover;
+            border-bottom: 3px solid #ff6b8b;
+        }
+
+        .photo-title {
+            height: 15%;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+
+        /* OK BUTONLARI */
+        .nav-button {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 107, 139, 0.8);
+            border: none;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            z-index: 40;
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+            .nav-button:hover {
+                background: rgba(255, 107, 139, 1);
+                transform: translateY(-50%) scale(1.1);
+            }
+
+        .prev-button {
+            left: 20px;
+        }
+
+        .next-button {
+            right: 20px;
+        }
+
+        /* SİAYAÇ */
+        .photo-counter {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.7);
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-size: 1.2rem;
+            z-index: 40;
+        }
+
+        /* ÖZÜR MESAJI */
+        .apology-message {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 50;
+            padding: 20px;
+        }
+
+        .message-box {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            padding: 50px;
+            max-width: 800px;
+            max-height: 80vh;
+            overflow-y: auto;
+            border: 2px solid rgba(255, 107, 139, 0.3);
+            text-align: center;
+            animation: messageAppear 1s ease-out;
+        }
+
+        @keyframes messageAppear {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .message-box h2 {
+            color: #ff6b8b;
+            font-size: 2.8rem;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .message-box p {
+            font-size: 1.4rem;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .signature {
+            font-size: 1.8rem;
+            font-style: italic;
+            color: #6ac5fe;
+            margin-top: 30px;
+            text-align: right;
+        }
+
+        /* MÜZİK KONTROL */
+        .music-control {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 100;
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 50%;
+            width: 70px;
+            height: 70px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid #ff6b8b;
+        }
+
+            .music-control:hover {
+                transform: scale(1.1) rotate(15deg);
+                background: rgba(255, 107, 139, 0.3);
+            }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .main-title {
+                font-size: 2.8rem;
+            }
+
+            .big-flower {
+                font-size: 80px;
+            }
+
+                .big-flower:nth-child(5) {
+                    font-size: 100px;
+                }
+
+            .start-button {
+                padding: 15px 30px;
+                font-size: 1.2rem;
+            }
+
+            .photo-container {
+                width: 95%;
+                height: 60vh;
+            }
+
+            .nav-button {
+                width: 50px;
+                height: 50px;
+            }
+
+            .message-box {
+                padding: 30px;
+            }
+
+                .message-box h2 {
+                    font-size: 2rem;
+                }
+        }
+
+        @media (max-width: 480px) {
+            .main-title {
+                font-size: 2rem;
+            }
+
+            .big-flower {
+                font-size: 60px;
+            }
+
+            .photo-title {
+                font-size: 1.2rem;
+            }
+
+            .message-box p {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- BÜYÜK ÇİÇEK ANİMASYONU -->
+    <div id="flower-field">
+        <div class="big-flower">🌹</div>
+        <div class="big-flower">🌸</div>
+        <div class="big-flower">💐</div>
+        <div class="big-flower">🌺</div>
+        <div class="big-flower">❤️</div>
+    </div>
+
+    <!-- ANA İÇERİK -->
+    <div id="main-content">
+        <h1 class="main-title"><i class="fas fa-heart"></i> SEVGİLİM <i class="fas fa-heart"></i></h1>
+        <button id="start-btn" class="start-button">
+            <i class="fas fa-play"></i> FOTOĞRAFLARI GÖR
+        </button>
+    </div>
+
+    <!-- FOTOĞRAF SLIDESHOW -->
+    <div class="photo-slideshow" id="photo-slideshow">
+        <div class="photo-container">
+            <!-- Fotoğraflar JavaScript ile eklenecek -->
+        </div>
+
+        <button class="nav-button prev-button" id="prev-btn">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+
+        <button class="nav-button next-button" id="next-btn">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+
+        <div class="photo-counter" id="photo-counter">
+            Fotoğraf 1/4
+        </div>
+    </div>
+
+    <!-- ÖZÜR MESAJI -->
+    <div class="apology-message" id="apology-message">
+        <div class="message-box">
+            <div class="message-box">
+                <h2><i class="fas fa-heart"></i> BENİ AFFET <i class="fas fa-heart"></i></h2>
+
+                <p>
+                    Nisam, seni çok seviyorum. Ciddiyim, her şeyimsin. Seni o kadar seviyorum ki durmadan seni düşünüyorum.
+                    Seninleyken çok huzurlu hissediyorum. Benimle ilgilenmeni çok seviyorum, seninle ilgilenmeyi çok seviyorum;
+                    seni dinlemeyi, seni uyutmayı, seni kendimden çok düşünmeyi seviyorum.
+                </p>
+
+                <p>
+                    Kendimi seninle tamamlanmış hissediyorum. Seninle her şeyi, tüm hayatı doya doya yaşamak istiyorum.
+                    Bir aile kurmak istiyorum ki zaten çoktan ailem olmuş gibisin.
+                    Seni sadece sevgilim gibi değil, dostum gibi de görüyorum.
+                </p>
+
+                <p>
+                    Bana hissettirdiğin her şeyi seviyorum ve seni istiyorum.
+                    Sana seni ne kadar sevdiğimi, sana ne kadar iyi hissettirmek istediğimi
+                    ve sana ne kadar değer verdiğimi tekrar tekrar hatırlatmak istiyorum.
+                </p>
+
+                <p>
+                    Bitanemmm, hayatımmm.. Senden çok amaaa çooook hoşlanıyorum.
+                    Sana çok aşığımmm. Seninle bir gün evleneceğim ve o gün isteyip de
+                    yapamadığımız her şeyi yapacağız.
+                </p>
+
+                <p>
+                    Hayatımda tanıdığım en güzel, en zeki, en hırslı, en hoşuma giden,
+                    en tek kadın sensin. Hoşuma gidiyorsun,
+                    senin kendinde kusur bulduğun her şeyi ben daha fazla seviyorum.
+                    Bir tek seninleyken eğlenebiliyormuş gibi hissediyorum.
+                </p>
+
+                <p>
+                    Bitanemmm, mutlu olmanı çok istiyorum. Sana çok aşığım;
+                    her şeyim, hayatım, huzurum, balımmm…
+                    İyi ki varsın, iyi ki benimlesin.
+                </p>
+
+                <p>
+                    Tüm saçmalıklarım için özür dilerim.
+                    Senin için çabalamak hoşuma gidiyor ve her şeye değersin,
+                    buna çok inanıyorum sevgilim.
+                </p>
+
+                <p class="signature">
+                    Hayatım… Hayatım olduğun için de teşekkür ederim benim biricik,
+                    muazzam eşimmmmmm 🤍
+                </p>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- MÜZİK KONTROL -->
+    <div class="music-control" id="music-control">
+        <i class="fas fa-volume-up" style="font-size: 24px; color: white;"></i>
+    </div>
+
+    <script>
+        // ==============================================
+        // MÜZİK LİNKİNİ BURADAN DEĞİŞTİRİN ↓
+        // ==============================================
+        const MUSIC_URL = 'kuytuada.mp3';
+        // ==============================================
+
+        // FOTOĞRAFLAR - KENDİ FOTOĞRAFLARINIZLA DEĞİŞTİRİN
+        const photos = [
+            {
+                url: 'kaanab.jpeg',
+                title: 'BİZ',
+                description: 'Yan yana olmanın verdiği o huzur'
+            },
+            {
+                url: 'kaanab1.jpeg',
+                title: 'SARILDIĞIM AN',
+                description: 'Kalbimin attığı yerdesin'
+            },
+            {
+                url: 'kaanab2.jpeg',
+                title: 'SEN VE BEN',
+                description: 'Gülüşlerinle dünyam'
+            },
+            {
+                url: 'kaanab3.jpeg',
+                title: 'EN GÜZEL ANI',
+                description: 'Hep böyle kalalım'
+            }
+        ];
+
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const startBtn = document.getElementById('start-btn');
+            const musicBtn = document.getElementById('music-control');
+            const flowerField = document.getElementById('flower-field');
+            const photoSlideshow = document.getElementById('photo-slideshow');
+            const apologyMessage = document.getElementById('apology-message');
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            const photoCounter = document.getElementById('photo-counter');
+            const photoContainer = document.querySelector('.photo-container');
+
+            let currentPhotoIndex = 0;
+            let isMusicPlaying = false;
+
+            // MÜZİK
+            const bgMusic = new Audio(MUSIC_URL);
+            bgMusic.loop = true;
+            bgMusic.volume = 0.5;
+
+            // FOTOĞRAF SLIDESHOW OLUŞTUR
+            function createSlideshow() {
+                photoContainer.innerHTML = '';
+
+                photos.forEach((photo, index) => {
+                    const slide = document.createElement('div');
+                    slide.className = 'photo-slide';
+                    slide.dataset.index = index;
+
+                    slide.innerHTML = `
+                            <img src="${photo.url}" alt="${photo.title}" class="photo-image"
+                                 onerror="this.src='https://images.unsplash.com/photo-1518568814500-bf0f8d125f46?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80'">
+                            <div class="photo-title">
+                                <strong>${photo.title}</strong>
+                                <br>
+                                <small style="opacity: 0.8; font-size: 0.9rem;">${photo.description}</small>
+                            </div>
+                        `;
+
+                    photoContainer.appendChild(slide);
+                });
+
+                showPhoto(currentPhotoIndex);
+            }
+
+            // FOTOĞRAF GÖSTER
+            function showPhoto(index) {
+                const slides = document.querySelectorAll('.photo-slide');
+
+                slides.forEach((slide, i) => {
+                    slide.classList.remove('active', 'previous', 'next');
+
+                    if (i === index) {
+                        slide.classList.add('active');
+                    } else if (i === (index - 1 + slides.length) % slides.length) {
+                        slide.classList.add('previous');
+                    } else if (i === (index + 1) % slides.length) {
+                        slide.classList.add('next');
+                    }
+                });
+
+                // Sayaç güncelle
+                photoCounter.textContent = `Fotoğraf ${index + 1}/${photos.length}`;
+            }
+
+            // SONRAKİ FOTOĞRAF
+            function nextPhoto() {
+                currentPhotoIndex = (currentPhotoIndex + 1) % photos.length;
+                showPhoto(currentPhotoIndex);
+
+                // Son fotoğrafta özür mesajını göster
+                if (currentPhotoIndex === photos.length - 1) {
+                    setTimeout(() => {
+                        photoSlideshow.style.display = 'none';
+                        apologyMessage.style.display = 'flex';
+                    }, 3000);
+                }
+            }
+
+            // ÖNCEKİ FOTOĞRAF
+            function prevPhoto() {
+                currentPhotoIndex = (currentPhotoIndex - 1 + photos.length) % photos.length;
+                showPhoto(currentPhotoIndex);
+            }
+
+            // BAŞLAT BUTONU
+            startBtn.addEventListener('click', function () {
+                // Çiçekleri kaldır
+                flowerField.style.opacity = '0';
+                flowerField.style.transition = 'opacity 1s ease';
+
+                // Ana içeriği gizle
+                document.getElementById('main-content').style.opacity = '0';
+                document.getElementById('main-content').style.transition = 'opacity 0.5s ease';
+
+                // Slideshow'u başlat
+                setTimeout(() => {
+                    createSlideshow();
+                    photoSlideshow.style.display = 'flex';
+
+                    // Müziği başlat
+                    bgMusic.play().then(() => {
+                        isMusicPlaying = true;
+                        musicBtn.innerHTML = '<i class="fas fa-volume-up"></i>';
+                    }).catch(e => {
+                        console.log("Müzik izni gerekli, lütfen butona tıklayın");
+                    });
+
+                    // Otomatik geçiş (5 saniyede bir)
+                    setInterval(nextPhoto, 5000);
+                }, 1000);
+            });
+
+            // NAVİGASYON BUTONLARI
+            prevBtn.addEventListener('click', prevPhoto);
+            nextBtn.addEventListener('click', nextPhoto);
+
+            // KLAVYE KONTROLLERİ
+            document.addEventListener('keydown', function (e) {
+                if (photoSlideshow.style.display === 'flex') {
+                    if (e.key === 'ArrowLeft') prevPhoto();
+                    if (e.key === 'ArrowRight') nextPhoto();
+                    if (e.key === 'Escape') {
+                        photoSlideshow.style.display = 'none';
+                        apologyMessage.style.display = 'flex';
+                    }
+                }
+            });
+
+            // MÜZİK KONTROLÜ
+            musicBtn.addEventListener('click', function () {
+                if (isMusicPlaying) {
+                    bgMusic.pause();
+                    musicBtn.innerHTML = '<i class="fas fa-volume-mute"></i>';
+                } else {
+                    bgMusic.play();
+                    musicBtn.innerHTML = '<i class="fas fa-volume-up"></i>';
+                }
+                isMusicPlaying = !isMusicPlaying;
+            });
+
+            // TOUCH SWIPE DESTEĞİ (MOBİL)
+            let touchStartX = 0;
+            let touchEndX = 0;
+
+            photoContainer.addEventListener('touchstart', function (e) {
+                touchStartX = e.changedTouches[0].screenX;
+            });
+
+            photoContainer.addEventListener('touchend', function (e) {
+                touchEndX = e.changedTouches[0].screenX;
+                handleSwipe();
+            });
+
+            function handleSwipe() {
+                const swipeThreshold = 50;
+                const difference = touchStartX - touchEndX;
+
+                if (Math.abs(difference) > swipeThreshold) {
+                    if (difference > 0) {
+                        // Sola swipe -> sonraki fotoğraf
+                        nextPhoto();
+                    } else {
+                        // Sağa swipe -> önceki fotoğraf
+                        prevPhoto();
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
